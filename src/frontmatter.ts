@@ -33,14 +33,14 @@ export interface ParsedFrontmatter {
 }
 
 /**
- * 切分并解析 frontmatter。边界判定逐行扫描（首行必须是独立的 ---，
- * 兼容 \r），与官方 skill-filesystem 同构；YAML 本体交给官方同款 yaml 包，
+ * 切分并解析 frontmatter。逐行扫描边界，首行必须是独立的 ---，
+ * 允许文件开头的 UTF-8 BOM 和 CRLF 换行。YAML 本体交给官方同款 yaml 包，
  * 因此块标量（>- / |）与嵌套 map 都能正确解析。
  */
 export function splitFrontmatter(raw: string): ParsedFrontmatter | undefined {
   const firstLineEnd = raw.indexOf('\n')
   if (firstLineEnd < 0) return undefined
-  const firstLine = raw.slice(0, firstLineEnd).replace(/\r$/, '')
+  const firstLine = raw.slice(0, firstLineEnd).replace(/^\uFEFF/, '').replace(/\r$/, '')
   if (firstLine !== '---') return undefined
   const start = firstLineEnd + 1
   let lineStart = start
