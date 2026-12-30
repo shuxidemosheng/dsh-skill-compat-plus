@@ -25,6 +25,13 @@ describe('splitFrontmatter', () => {
     expect(parsed!.data.name).toBe('demo')
   })
 
+  it('allows one leading UTF-8 BOM without trimming the first fence or the body', () => {
+    const raw = '---\nname: demo\n---\n\uFEFF正文\n'
+    expect(splitFrontmatter('\uFEFF' + raw)).toEqual({ data: { name: 'demo' }, body: '\uFEFF正文\n' })
+    expect(splitFrontmatter('\uFEFF ' + raw)).toBeUndefined()
+    expect(splitFrontmatter('\uFEFF\uFEFF' + raw)).toBeUndefined()
+  })
+
   it('parses YAML block scalars and nested maps (the competitor flat parser fails here)', () => {
     const raw = '---\nname: demo\ndescription: >-\n  Folded description\n  spanning lines\nmetadata:\n  key: value\n---\nBody\n'
     const parsed = splitFrontmatter(raw)

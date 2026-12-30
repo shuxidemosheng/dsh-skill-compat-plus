@@ -12,7 +12,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A524-brightgreen.svg)](package.json)
 [![dsh](https://img.shields.io/badge/dsh-%E2%89%A50.2.0--rc.2-4176E6.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![tests](https://img.shields.io/badge/tests-32%20passing-2EA44F.svg)](#本地开发)
+[![tests](https://img.shields.io/badge/tests-34%20passing-2EA44F.svg)](#本地开发)
 [![audit](https://img.shields.io/badge/Mimosa%20audit-clean-2EA44F.svg)](#安全)
 
 </div>
@@ -63,6 +63,8 @@
 目录不存在静默跳过；每家可单独开关、自定义路径与 rank。
 
 ## 字段映射（外来 frontmatter → dsh）
+
+技能文件可使用带或不带 BOM 的 UTF-8 编码。首行的 `---` 分隔符须独占一行，支持 LF 和 CRLF 换行。
 
 | 外来字段 | 映射 |
 |---|---|
@@ -146,7 +148,7 @@
 
 ```bash
 npm install
-npm test              # vitest，32 个用例（含 Windows 路径、真实时序 watch、上游文法对拍）
+npm test              # vitest，34 个用例（含 UTF-8 BOM、Windows 路径、真实时序 watch、上游文法对拍）
 npm run build         # tsc d.ts + esbuild bundle（yaml/chokidar 为外部运行时依赖）
 node scripts/smoke.mjs   # 构建产物直接扫描本机真实技能目录并打印清单
 ```
@@ -161,7 +163,7 @@ node scripts/smoke.mjs   # 构建产物直接扫描本机真实技能目录并�
 
 - [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) —— SkillProvider 接缝、`dsh-skill-filesystem` 参考实现、bundle 机制
 - 格式规范：[Claude Code skills](https://code.claude.com/docs/en/skills) · [Codex skills](https://developers.openai.com/codex/skills) · [Agent Skills 开放规范](https://agentskills.io)
-- 同类项目：[YTyangtao666/dsh-skills-bridge](https://github.com/YTyangtao666/dsh-skills-bridge)（首发思路）——本插件在其之上补齐了目录覆盖面（三家来源 + 项目级）、标准 YAML 解析、slug 化与 description 合成、Windows 路径正确性、诊断聚合与 32 个单测
+- 同类项目：[YTyangtao666/dsh-skills-bridge](https://github.com/YTyangtao666/dsh-skills-bridge)（首发思路）——本插件在其之上补齐了目录覆盖面（三家来源 + 项目级）、标准 YAML 解析、slug 化与 description 合成、Windows 路径正确性、诊断聚合与 34 个单测
 
 ## 许可证
 

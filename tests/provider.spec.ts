@@ -95,6 +95,19 @@ describe('CompatSkillProvider.list', () => {
 })
 
 describe('CompatSkillProvider.get', () => {
+  it('discovers and loads a UTF-8 BOM-prefixed SKILL.md with CRLF line endings', async () => {
+    const root = await tempDir('bom')
+    const dir = join(root, 'demo')
+    await mkdir(dir)
+    await writeFile(join(dir, 'SKILL.md'), '\uFEFF---\r\ndescription: 示例\r\n---\r\n说明正文\r\n', 'utf8')
+
+    const { provider } = await setupProvider({ claudeRoot: root })
+    const candidates = await provider.list({ cwd: undefined })
+    expect(candidates).toMatchObject([{ name: 'demo', description: '示例' }])
+    const definition = await provider.get(candidates[0], { cwd: undefined })
+    expect(definition?.content).toBe('说明正文')
+  })
+
   it('loads the current body and reproduces the scanned candidate fields', async () => {
     const project = await tempDir('proj4')
     await mkdir(join(project, '.git'), { recursive: true })
